@@ -1,0 +1,26 @@
+{
+  "name": "kryd",
+  "displayName": "Kryd",
+  "version": "0.1.0",
+  "description": "Deploy and run apps on Kryd, the European cloud platform: the Kryd MCP server (projects, deploys, logs, databases, storage, AI gateway, workflows) and a skill that tells your agent how Kryd works.",
+  "author": {
+    "name": "Kryd",
+    "url": "https://kryd.eu"
+  },
+  "homepage": "https://docs.kryd.eu",
+  "repository": "https://github.com/krydhq/kryd-agent-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "kryd",
+    "deploy",
+    "eu",
+    "paas",
+    "postgres",
+    "ai-gateway",
+    "mcp"
+  ],
+  "documentationUrl": "https://docs.kryd.eu",
+  "supportUrl": "https://docs.kryd.eu/ondersteuning",
+  "privacyPolicyUrl": "https://kryd.eu/privacy",
+  "termsOfServiceUrl": "https://kryd.eu/terms"
+}

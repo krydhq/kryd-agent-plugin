@@ -1,0 +1,12 @@
+{
+  "name": "kryd",
+  "description": "The Kryd plugin: deploy and run apps on Kryd, the European cloud platform.",
+  "owner": { "name": "Kryd", "url": "https://kryd.eu" },
+  "plugins": [
+    {
+      "name": "kryd",
+      "source": "./",
+      "description": "The Kryd MCP server and the Kryd skill."
+    }
+  ]
+}

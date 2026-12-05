@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kryd",
+  "version": "0.1.0",
+  "description": "Deploy and run apps on Kryd, the European cloud platform: the Kryd MCP server (projects, deploys, logs, databases, storage, AI gateway, workflows) and a skill that tells your agent how Kryd works.",
+  "author": { "name": "Kryd", "url": "https://kryd.eu" },
+  "homepage": "https://docs.kryd.eu",
+  "keywords": ["kryd", "deploy", "eu", "paas", "postgres", "ai-gateway", "mcp"]
+}

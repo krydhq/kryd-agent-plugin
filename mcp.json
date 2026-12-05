@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "kryd": {
+      "type": "streamable-http",
+      "url": "https://mcp.kryd.eu/mcp"
+    }
+  }
+}
