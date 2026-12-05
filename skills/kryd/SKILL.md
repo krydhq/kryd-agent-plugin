@@ -19,6 +19,15 @@ When the Kryd tools (the Kryd MCP server) are connected, use them for everything
 - **Following a deploy:** a push to the production branch deploys to production; any other branch gets a preview. Poll `list_deployments` for the project every 10 to 20 seconds and follow the deploys of the commit you pushed (`commitSha`; a project with several apps gets one per app) until each is `live` (its `url` answers) or `failed`. The newest row can still be an older deploy until yours appears. On `failed`, read `get_logs` for that deploy, fix the cause, and push again. Still not live after 15 minutes: read `get_logs` and tell the person instead of polling on. `rollback` returns to an earlier deploy; `redeploy` builds the same commit again.
 - **Resources:** `add_resource` adds a database, storage, the AI gateway or workflows; `ai_models` lists the models; `workflow_scaffold` sets up a worker; `add_domain` connects your own domain.
 - **Env vars:** `env_set` sets one; `env_list` returns names only, never values.
+- **Plan and payment:** `get_plan` shows the plan, the trial, what is used and the prices. Money always goes through the person, never through you: `save_billing_details` asks them to fill in a form, `start_payment` returns a Mollie link they open and pay themselves, and `payment_status` checks the outcome afterwards. `switch_tier` and `buy_ai_bundle` show the person the price and act only on their yes. A client that cannot ask the person gets the dashboard link instead, and a read-only grant cannot pay.
+
+### Git, branches and previews
+
+- Pushing deploys. A push to the project's production branch (`get_project` names it; usually main) goes to production. Any other branch gets its own preview URL and never touches production: a test branch is just a pushed branch. A worker-only project gets no preview (and no URL).
+- The project's repository is the git remote kryd (`git remote add kryd <cloneUrl>`). A GitHub origin may stay beside it; push to kryd to deploy.
+- A Kryd repository that has commits is built on, never replaced: fetch it first (from elsewhere with the `prepare_push` credential, as its howToFetch says), then branch from or merge its production branch. Never `git init` a second history for it and never force-push.
+- Only a repository `create_project` has just made is known to be empty (repo.empty true). An adopted one (repo.empty false), or one `get_project` shows, may hold commits: fetch first.
+- `prepare_push` gives one short-lived credential for a fetch and the push that follows; call it right before, and use it as its howToFetch and howToPush say. `prepare_push` takes the branch to push to (default: production). Where the server offers a push tool (the local one), use that instead.
 
 ## Deploying on Kryd
 
