@@ -27,6 +27,7 @@ When the Kryd tools (the Kryd MCP server) are connected, use them for everything
 - The project's repository is the git remote kryd (`git remote add kryd <cloneUrl>`). A GitHub origin may stay beside it; push to kryd to deploy.
 - A Kryd repository that has commits is built on, never replaced: fetch it first (from elsewhere with the `prepare_push` credential, as its howToFetch says), then branch from or merge its production branch. Never `git init` a second history for it and never force-push.
 - Only a repository `create_project` has just made is known to be empty (repo.empty true). An adopted one (repo.empty false), or one `get_project` shows, may hold commits: fetch first.
+- A preview is a branch of the same project and runs on that project's resources: its production database and bucket, unless the project has a preview database. Another app gets its own project (`create_project`), never a preview inside one. No room for another project on the plan: call `get_plan` and follow the error's Next (the upgrade through `switch_tier` or the dashboard), or ask the person which project may go.
 - `prepare_push` gives one short-lived credential for a fetch and the push that follows; call it right before, and use it as its howToFetch and howToPush say. `prepare_push` takes the branch to push to (default: production). Where the server offers a push tool (the local one), use that instead.
 
 ## Deploying on Kryd
