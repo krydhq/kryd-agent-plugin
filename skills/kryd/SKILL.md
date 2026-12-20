@@ -47,6 +47,7 @@ This project deploys to Kryd, a European cloud platform. Use what it already pro
 ### Rules
 
 - **Listen on `$PORT`.** The platform sets it; never hardcode a port. An app that listens anywhere else fails the health check, and its deploy never goes live.
+- **Your app can run in several instances.** Under load Kryd starts more of them. Keep sessions and state in the database, not in memory.
 - **Check before you push.** Run the project's own typecheck and build before `kryd push`: a failed deploy costs a minute, a local check seconds.
 - **The project link** is `.kryd/project.json` (per developer, gitignored). Commands find it by walking up to the git root, so they need no project id inside this repository.
 - **Injected env vars — never set these yourself:** `DATABASE_URL`; `AI_GATEWAY_URL` (already ends in `/v1`) and `AI_GATEWAY_TOKEN`; `HATCHET_CLIENT_TOKEN`; and for storage `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_ENDPOINT_URL_S3`, `BUCKET_NAME`. Kryd injects each one once its resource is added (`kryd db add`, `kryd ai add`, `kryd workflow add`, `kryd storage add`).
